@@ -1,0 +1,20 @@
+{
+  "title": "A Counterexample to Conjecture 1.12 of Frederickson and Yepremyan: The Punctured Binary 3-Cube Is Not Sidorenko (with Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Self-contained mathematical disproof, sharp size-minimality theorem (|B| <= 6), standalone Python verification script, and unconditional Lean 4.33.1 (Mathlib) formalization disproving Conjecture 1.12 of B. Frederickson and L. Yepremyan, 'Vector space Ramsey numbers and weakly Sidorenko affine configurations', The Quarterly Journal of Mathematics 76(1) (2025), 77-94 (arXiv:2308.13489; restated in arXiv:2610.02177).",
+  "creators": [
+    {
+      "name": "Le, Linh V. H."
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Sidorenko's conjecture",
+    "affine configurations",
+    "finite fields",
+    "binary matroids",
+    "quadratic forms",
+    "Lean 4",
+    "formalized mathematics"
+  ]
+}
