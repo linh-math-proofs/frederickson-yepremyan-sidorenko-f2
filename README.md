@@ -6,6 +6,8 @@
 **Lean 4 Problem Statement (51 lines):** [`FredericksonYepremyan/Statement.lean`](FredericksonYepremyan/Statement.lean)  
 **Lean 4 Disproof of Conjecture 1.12:** [`FredericksonYepremyan/Proof.lean`](FredericksonYepremyan/Proof.lean) (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`)  
 **Lean 4 Sharp Minimality (`|B| ≤ 6`):** [`FredericksonYepremyan/MinSizeProof.lean`](FredericksonYepremyan/MinSizeProof.lean)  
+**Lean 4 Source-Paper Sanity Anchors:** [`FredericksonYepremyan/SpecSanity.lean`](FredericksonYepremyan/SpecSanity.lean)  
+**Zero-Import 1-Second Core Check:** [`FredericksonYepremyan/LiveCheck.lean`](FredericksonYepremyan/LiveCheck.lean)  
 **Standalone Verification Script:** [`scripts/verify_sidorenko_f2.py`](scripts/verify_sidorenko_f2.py)
 
 ## Overview
