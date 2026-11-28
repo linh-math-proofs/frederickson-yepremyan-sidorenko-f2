@@ -61,3 +61,7 @@ theorem exact_hom_count : totalWalsh = 128 * 20920320 := by decide
 
 /-- Strict Sidorenko violation: `|Q|⁷ · (2⁸)⁴ > hom_aff(B₇, Q) · (2⁸)⁷`. -/
 theorem sidorenko_violated : 120 ^ 7 * 256 ^ 4 > 20920320 * 256 ^ 7 := by decide
+
+#print axioms card_Q_eq
+#print axioms exact_hom_count
+#print axioms sidorenko_violated
