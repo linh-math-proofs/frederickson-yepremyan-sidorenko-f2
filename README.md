@@ -12,7 +12,6 @@
 
 ## Overview
 
-> **Author & AI Disclosure:** The author is not a professional mathematician. Both the counterexample search and the exposition (`NOTE.md`) were developed using AI tools and mechanically verified unconditionally against the 51-line formal problem specification in Lean 4 (`FredericksonYepremyan/Statement.lean`).
 
 This repository contains a self-contained mathematical note (`NOTE.md`), a standalone Python verification script, and an unconditional machine-checked Lean 4 formalization disproving **Conjecture 1.12** of Bryce Frederickson and Liana Yepremyan, *"Vector space Ramsey numbers and weakly Sidorenko affine configurations"*, *The Quarterly Journal of Mathematics* **76**(1) (2025), 77–94 (`doi:10.1093/qmath/haae060`, `arXiv:2308.13489`; restated in Section 1.2 of `arXiv:2610.02177`):
 

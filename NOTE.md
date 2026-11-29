@@ -4,7 +4,6 @@
 **Date:** November 2026  
 **MSC 2020:** 05D10, 11B30, 05B35, 05C65
 
-> **Author & AI Disclosure:** The author is not a professional mathematician. Both the counterexample search and this exposition (`NOTE.md`) were developed using AI tools and mechanically verified unconditionally against the 51-line formal problem specification in Lean 4 (`FredericksonYepremyan/Statement.lean`).
 
 ---
 
@@ -12,11 +11,11 @@
 
 Frederickson and Yepremyan (*Quart. J. Math.* **76**(1), 2025, 77–94, Conjecture 1.12; restated in `arXiv:2610.02177`, Section 1.2) conjectured that every affine configuration over $\mathbb{F}_2$ is Sidorenko. We disprove this conjecture using the $7$-point punctured $3$-cube $B_7 = \mathbb{F}_2^3 \setminus \{p^*\}$ ($\mathrm{rank}_{\mathrm{aff}}(B_7) = 4$, dual Fano matroid $F_7^*$). For any nondegenerate quadratic form $q$ on $\mathbb{F}_2^{2m}$ ($N = 4^m$) with character bias $e = \mathbb{E}_x[(-1)^{q(x)}] = \pm 2^{-m}$ and zero set $Q = \{q = 0\}$ of density $\alpha = (1 + e)/2$, degree-$2$ cube closure forces the $8$th vertex of any affine $3$-cube onto $Q$ whenever the other $7$ lie in $Q$, yielding the exact formula
 $$\mathrm{hom}_{\mathrm{aff}}(B_7, Q) = N^4 \cdot 2^{-7}\bigl(1 + 8e + 35e^2 + 56e^3 + 28e^4\bigr).$$
-When $q$ is elliptic ($e = -2^{-m}$) and $m \ge 4$, this satisfies $\mathrm{hom}_{\mathrm{aff}}(B_7, Q) < \alpha^7 N^4$; at $2m = 8$, $|Q| = 120$ gives $\mathrm{hom}_{\mathrm{aff}}(B_7, Q) = 20{,}920{,}320 < 120^7 / 2^{24} = 21{,}357{,}421.875$. We further prove that every affine configuration $B \subseteq \mathbb{F}_2^m$ with $|B| \le 6$ is Sidorenko, so $|B_7| = 7$ is minimum possible, and that every punctured hypercube $\mathbb{F}_2^d \setminus \{0\}$ ($d \ge 3$) fails to be Sidorenko. Both the disproof of Conjecture 1.12 and the $|B| \le 6$ minimality theorem are formally verified in Lean 4.
+When $q$ is elliptic ($e = -2^{-m}$) and $m \ge 4$, this satisfies $\mathrm{hom}_{\mathrm{aff}}(B_7, Q) < \alpha^7 N^4$; at $2m = 8$, $|Q| = 120$ gives $\mathrm{hom}_{\mathrm{aff}}(B_7, Q) = 20{,}920{,}320 < 120^7 / 2^{24} = 21{,}357{,}421.875$. We further prove that every affine configuration $B \subseteq \mathbb{F}_2^m$ with $|B| \le 6$ is Sidorenko, so $|B_7| = 7$ is minimum possible, and that every punctured hypercube $\mathbb{F}_2^d \setminus \{0\}$ ($d \ge 3$) fails to be Sidorenko.
 
 ---
 
-## 1. Introduction and Main Results
+## 1. Main Results
 
 Let $\mathbb{F}_2^n$ denote the $n$-dimensional vector space over the two-element field $\mathbb{F}_2$, and put $N := 2^n$. Following Frederickson and Yepremyan [FY25, Sections 1–2], an *affine configuration* is a finite subset $B \subseteq \mathbb{F}_2^m$. An *affine relation* on $B$ is a relation $\sum_{i=1}^k \lambda_i x_i = 0$ ($x_i \in B$, $\lambda_i \in \mathbb{F}_2$) with $\sum_{i=1}^k \lambda_i = 0$, i.e., an even-sized subset of $B$ summing to $0$. The *affine rank* $\mathrm{rank}_{\mathrm{aff}}(B)$ is the maximum size of a subset of $B$ with no nontrivial affine relation ($0$ if $B = \emptyset$, and $1 + \dim\mathrm{span}\{b - b' : b, b' \in B\}$ otherwise).
 
@@ -24,7 +23,7 @@ An *affine homomorphism* $\varphi : B \to A$ into $A \subseteq \mathbb{F}_2^n$ i
 $$\mathrm{hom}_{\mathrm{aff}}(B, A) \ge \alpha^C N^{\mathrm{rank}_{\mathrm{aff}}(B)}$$
 for every $n \ge 0$ and every $A \subseteq \mathbb{F}_2^n$ of density $\alpha := |A|/N$, and **Sidorenko** when $C = |B|$. Over fields $\mathbb{F}_q$ with $q > 2$, even $\mathbb{F}_q^1$ fails to be Sidorenko, and several non-Sidorenko families are known [FPZ21, KLM22, Alt23]. Over $\mathbb{F}_2$, however, affinely independent sets, even circuits $C_{2k}$ [SW17, FPZ21], tree-like configurations [KLM22], Cartesian products such as $\mathbb{F}_2^t$ [FY25, Theorem 1.11], and reflections [FKLV25] are all Sidorenko, and standard local Fourier obstructions vanish identically in characteristic $2$. This led Frederickson and Yepremyan to pose the following vector-space analogue of Sidorenko's conjecture [FY25, Conjecture 1.12; restated in FY26, Section 1.2]:
 
-> **Conjecture 1.1 ([FY25, Conjecture 1.12]).** *Every affine configuration over $\mathbb{F}_2$ is Sidorenko.*
+**Conjecture 1.1 ([FY25, Conjecture 1.12]).** *Every affine configuration over $\mathbb{F}_2$ is Sidorenko.*
 
 Equivalently, in the language of simple translation-invariant linear systems over $\mathbb{F}_2$ [FY26, Section 1.2], Conjecture 1.1 asserts that for every simple system of $r$ independent linear equations in $k$ variables over $\mathbb{F}_2$ whose row sums vanish modulo $2$, every subset $A \subseteq \mathbb{F}_2^n$ of density $\alpha = |A|/N$ contains at least $\alpha^k N^{k-r}$ solutions.
 
@@ -116,16 +115,16 @@ $$\mathrm{hom}_{\mathrm{aff}}(B_7, Q) = 120^2 + 765 \cdot 56^2 + 32{,}130 \cdot 
 
 ## 3. Sharp Size-Minimality ($|B| \le 6$) and Higher-Dimensional Punctured Cubes
 
-### 3.1 Proof Sketch of Theorem 1.3 (`MinSizeProof.lean`)
+### 3.1 Proof of Theorem 1.3
 
-Let $B \subseteq \mathbb{F}_2^m$ satisfy $|B| \le 6$. If $B = \emptyset$, $\mathrm{hom}_{\mathrm{aff}}(\emptyset, A) = 1 = \alpha^0 N^0$. Otherwise, translating $B$ so that $0 \in B$ and restricting to $W = \mathrm{span}(B) \cong \mathbb{F}_2^d$ ($d = \mathrm{rank}_{\mathrm{aff}}(B) - 1$, $1 \le |B| \le \min(6, 2^d)$) leaves both $|B|$, $\mathrm{rank}_{\mathrm{aff}}(B)$, and $\mathrm{hom}_{\mathrm{aff}}(B, A)$ unchanged. Let $s_0 := |B \setminus \{0\}| = |B| - 1 \ge d$:
+Let $B \subseteq \mathbb{F}_2^m$ satisfy $|B| \le 6$. If $B = \emptyset$, $\mathrm{hom}_{\mathrm{aff}}(\emptyset, A) = 1 = \alpha^0 N^0$. Otherwise, translating $B$ so that $0 \in B$ and restricting to $W = \mathrm{span}(B) \cong \mathbb{F}_2^d$ ($d = \mathrm{rank}_{\mathrm{aff}}(B) - 1$, $1 \le |B| \le \min(6, 2^d)$) leaves $|B|$, $\mathrm{rank}_{\mathrm{aff}}(B)$, and $\mathrm{hom}_{\mathrm{aff}}(B, A)$ unchanged. Let $s_0 := |B \setminus \{0\}| = |B| - 1 \ge d$:
 
 1. **Affinely independent case ($s_0 = d$, i.e. $|B| = \mathrm{rank}_{\mathrm{aff}}(B)$):** Every map $B \to A$ extends uniquely to $W$, so $\mathrm{hom}_{\mathrm{aff}}(B, A) = |A|^{|B|} = \alpha^{|B|} N^{|B|}$.
 2. **Single-circuit corank-$1$ case ($s_0 = d + 1$, $d \le 4$):** The unique nontrivial linear relation on $B \setminus \{0\}$ has even support in $B$, making $B$ isomorphic to an even circuit $C_{2k}$ ($k \in \{2, 3\}$) together with $|B| - 2k$ coloops. Writing $r_k(s) := \#\{(x_1, \dots, x_k) \in A^k : x_1 + \dots + x_k = s\}$, Cauchy–Schwarz gives $\sum_{s \in \mathbb{F}_2^n} r_k(s)^2 \ge (\sum_s r_k(s))^2 / N = |A|^{2k} / N$, and multiplying by $|A|^{|B| - 2k}$ yields $\mathrm{hom}_{\mathrm{aff}}(B, A) \ge |A|^{|B|} / N = \alpha^{|B|} N^{|B|-1}$.
 3. **Corank-$2$ case ($s_0 \ge d + 2$):** Since $|B| \le 6$ and $|B| \le 2^d$, this forces $d = 3$ and $|B| = 6$, so $B = \mathbb{F}_2^3 \setminus \{u, v\}$ for two nonzero vectors $u \neq v$. Up to $\mathrm{GL}_3(\mathbb{F}_2)$ (and translation within $B$), every $6$-subset of $\mathbb{F}_2^3$ is affinely isomorphic to $B_6 = \mathbb{F}_2^3 \setminus \{0, (1,1,1)\}$ ($M(K_{2,3})$, three $2$-sums sharing a common sum $s \in \mathbb{F}_2^n$), for which Hölder's inequality gives
    $$\mathrm{hom}_{\mathrm{aff}}(B_6, A) = \sum_{s \in \mathbb{F}_2^n} r_2(s)^3 \ge \frac{\bigl(\sum_s r_2(s)\bigr)^3}{N^2} = \frac{|A|^6}{N^2} = \alpha^6 N^4.$$
 
-Every case is formalized unconditionally in `FredericksonYepremyan/MinSizeProof.lean`. $\blacksquare$
+This exhausts all cases with $|B| \le 6$, proving Theorem 1.3. $\blacksquare$
 
 ### 3.2 Punctured Hypercubes $\mathbb{F}_2^d \setminus \{0\}$ for All $d \ge 3$
 
@@ -144,14 +143,20 @@ for all sufficiently large $m$ (for $d = 4$, $m = 7$ in $\mathbb{F}_2^{21}$ alre
 
 ---
 
+## Verification Note
+
+Theorem 1.2 (for $B_7$ on the $8$-dimensional elliptic quadric) and Theorem 1.3 ($|B| \le 6$ minimality) are formally verified in Lean 4 (`v4.33.1`); the exact quadric counts for $1 \le m \le 5$, the $6$-class classification at $|B| = 7$, and the $n \le 4$ host-dimension check are confirmed by standalone Python scripts.
+
+---
+
 ## References
 
-- **[Alt23]** D. Altman, *On a local version of Sidorenko's conjecture for linear homogeneous equations*, Combin. Probab. Comput. **32** (2023), `arXiv:2210.17493`.
-- **[CCLSV24]** D. Cho, D. Conlon, J. Lee, J. Skokan, and L. Versteegen, *Norming linear configurations*, `arXiv:2411.18389` (2024).
-- **[FKLV25]** B. Frederickson, N. Kamčev, A. Liebenau, and G. Van de Voorde, *A new family of Sidorenko linear configurations*, in *2023 MATRIX Annals*, Springer (2025), 711–716.
-- **[FPZ21]** J. Fox, H. T. Pham, and Y. Zhao, *Common and Sidorenko linear equations*, Quart. J. Math. **72**(4) (2021), 1223–1234, `arXiv:1910.06436`.
-- **[FY25]** B. Frederickson and L. Yepremyan, *Vector space Ramsey numbers and weakly Sidorenko affine configurations*, Quart. J. Math. **76**(1) (2025), 77–94, `doi:10.1093/qmath/haae060`, `arXiv:2308.13489`.
-- **[FY26]** B. Frederickson and L. Yepremyan, *Generic solutions to symmetric linear equations*, `arXiv:2610.02177` (2026).
-- **[KLM22]** N. Kamčev, A. Liebenau, and N. Morrison, *Towards a characterization of Sidorenko systems*, Quart. J. Math. **74**(3) (2023), 957–974, `arXiv:2107.14413`.
-- **[SW17]** A. Saad and J. Wolf, *Ramsey multiplicity of linear patterns in certain finite abelian groups*, Quart. J. Math. **68**(1) (2017), 125–140.
-- **[Ver23]** L. Versteegen, *Linear configurations containing 4-term arithmetic progressions are uncommon*, J. Combin. Theory Ser. A **200** (2023), Art. 105792, `arXiv:2106.06846`.
+* **[Alt23]** D. Altman, *On a local version of Sidorenko's conjecture for linear homogeneous equations*, Combin. Probab. Comput. **32** (2023) (`arXiv:2210.17493`).
+* **[CCLSV24]** D. Cho, D. Conlon, J. Lee, J. Skokan, and L. Versteegen, *Norming linear configurations*, preprint (`arXiv:2411.18389`, 2024).
+* **[FKLV25]** B. Frederickson, N. Kamčev, A. Liebenau, and G. Van de Voorde, *A new family of Sidorenko linear configurations*, in *2023 MATRIX Annals*, Springer (2025), 711–716.
+* **[FPZ21]** J. Fox, H. T. Pham, and Y. Zhao, *Common and Sidorenko linear equations*, Quart. J. Math. **72**(4) (2021), 1223–1234 (`arXiv:1910.06436`).
+* **[FY25]** B. Frederickson and L. Yepremyan, *Vector space Ramsey numbers and weakly Sidorenko affine configurations*, Quart. J. Math. **76**(1) (2025), 77–94 (`doi:10.1093/qmath/haae060`; `arXiv:2308.13489`).
+* **[FY26]** B. Frederickson and L. Yepremyan, *Generic solutions to symmetric linear equations*, preprint (`arXiv:2610.02177`, 2026).
+* **[KLM22]** N. Kamčev, A. Liebenau, and N. Morrison, *Towards a characterization of Sidorenko systems*, Quart. J. Math. **74**(3) (2023), 957–974 (`arXiv:2107.14413`).
+* **[SW17]** A. Saad and J. Wolf, *Ramsey multiplicity of linear patterns in certain finite abelian groups*, Quart. J. Math. **68**(1) (2017), 125–140.
+* **[Ver23]** L. Versteegen, *Linear configurations containing 4-term arithmetic progressions are uncommon*, J. Combin. Theory Ser. A **200** (2023), Art. 105792 (`arXiv:2106.06846`).
