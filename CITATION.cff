@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Counterexample to Conjecture 1.12 of Frederickson and Yepremyan: The Punctured Binary 3-Cube Is Not Sidorenko"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Counterexample to Conjecture 1.12 of Frederickson and Yepremyan: The Punctured Binary 3-Cube Is Not Sidorenko"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/frederickson-yepremyan-sidorenko-f2"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+references:
+  - type: article
+    title: "Source problem arXiv:2308.13489"
+    identifiers:
+      - type: other
+        value: "arXiv:2308.13489"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2308.13489"
