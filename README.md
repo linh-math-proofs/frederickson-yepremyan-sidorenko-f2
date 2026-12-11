@@ -4,9 +4,9 @@
 **Source Problem:** [arXiv:2308.13489](https://arxiv.org/abs/2308.13489)  
 **Read:** [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-Counterexample to Conjecture 1.12 of Frederickson and Yepremyan: The Punctured Binary 3-Cube Is Not Sidorenko
+Counterexample to Conjecture 1.12 of Frederickson and Yepremyan: The Punctured Binary 3-Cube Is Not Sidorenko [arXiv:2308.13489] (Research Note + Lean 4 formalization)
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module.
 - **Versions.** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`) and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
 - **Size.** 6 Lean modules (2,510 lines total).
 
@@ -18,11 +18,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel build | Verified with `lake build` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=6 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
-| Independent computational cross-check | [`scripts/verify_sidorenko_f2.py`](scripts/verify_sidorenko_f2.py) |
+| Lean kernel build | PASS — verified with `lake build` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=6 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Companion computational sanity check | PASS — [`scripts/verify_sidorenko_f2.py`](scripts/verify_sidorenko_f2.py) (finite/numerical checks accompanying the paper proof, not a formal proof; Python 3 standard library only). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.33.1` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Python 3.10+:** Standard library only (no third-party packages required).
 
 ```bash
 git clone https://github.com/linh-math-proofs/frederickson-yepremyan-sidorenko-f2
